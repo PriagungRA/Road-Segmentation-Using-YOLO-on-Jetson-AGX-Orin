@@ -1,0 +1,34 @@
+# training/configs/yolov8m_seg_jetson_optimal.yaml
+task: segment
+mode: train
+model: yolov8m-seg.pt  # ⬅️ MODEL MEDIUM, bukan x-large!
+data: data/data.yaml
+
+# Optimal parameters untuk Jetson
+epochs: 200
+patience: 30
+batch: 16  # Bisa lebih besar karena model lebih kecil
+imgsz: 640  # Bisa resolution tinggi
+save: true
+exist_ok: false
+
+# Optimization
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Loss weights
+box: 7.5
+cls: 0.5
+dfl: 1.5
+
+# Performance
+amp: true
+rect: true
+cos_lr: true
+close_mosaic: 15
+overlap_mask: false

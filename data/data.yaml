@@ -1,0 +1,14 @@
+path: data/dataset
+train: images/train
+val: images/valid
+test: images/test
+
+nc: 1
+names: ['road']
+
+roboflow:
+  workspace: roadsegmentation2
+  project: road_segmentation-9mb7r
+  version: 4
+  license: Private
+  url: https://app.roboflow.com/roadsegmentation2/road_segmentation-9mb7r/4
